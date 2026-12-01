@@ -1,10 +1,9 @@
 #include <stdio.h>
 
 #include "tui.h"
+#include "gen.h"
 
 int main(void){
-    tui_ask();
-    tui_answer();
-    tui_finish();
+    gen_rand();
 	return 0;
 }
