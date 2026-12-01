@@ -1,6 +1,12 @@
 #ifndef TUI_H
 #define TUI_H
-
+/*
+ * tui_welcome_rules
+ * 
+ * Następująca funkcja wyświetla komunikat przywitania się z użytkownikiem oraz przedstawia mu
+ * zasady gry
+ */
+void tui_welcome_rules(void);
 /*
  * tui_ask
  *
