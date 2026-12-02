@@ -39,7 +39,7 @@ void tui_ask(uint8_t code[], size_t sz){
 	  	}
 	} while(!correct);
 }
-void tui_answer(uint8_t code[], uint8_t wynik[], size_t sz){
+void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
 	printf("===================================================================\n");
 	printf("			WYNIK PRÓBY			           \n");
 	printf("===================================================================\n");
@@ -48,13 +48,13 @@ void tui_answer(uint8_t code[], uint8_t wynik[], size_t sz){
 		
 		printf("Cyfra %u: ",(unsigned)code[i]);
 		
-		if(wynik[i] == 0){
+		if(result[i] == 0){
 			printf("Cyfry nie ma w kodzie\n");
 		}
-		else if(wynik[i] == 1){
+		else if(result[i] == 1){
 			printf("Cyfra znajduje się w kodzie , ale nie w tej pozycji\n");
 		}
-		else if(wynik[i] == 2){
+		else if(result[i] == 2){
 			printf("Trafiłeś! Cyfra znajduję się na tej pozycji\n");
 		}
 		
