@@ -62,6 +62,16 @@ void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
 	printf("===================================================================\n");
 
 }
-void tui_finish(void){
-	printf("Koniec gry!\n: ");
+void tui_finish(tui_winner winner){
+	printf("===================================================================\n");
+	printf("			KONIEC GRY				   \n");
+	printf("===================================================================\n");
+	
+	if(winner == TUI_USER){
+		printf("GRATULACJE!! Wygrałeś :)\n");
+	}
+	else if(winner == TUI_COMPUTER){
+		printf("Niestety! Komputer wygrał :(\n");	
+	}
+	printf("===================================================================\n");
 }

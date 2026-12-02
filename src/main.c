@@ -9,6 +9,6 @@ int main(void){
     tui_ask(code,5);
     printf("%u,%u,%u,%u,%u\n",code[0],code[1],code[2],code[3],code[4]);
     tui_answer(code,result,5);
-    tui_finish();
+    tui_finish(TUI_USER); //sprawdzam dla usera
 	return 0;
 }

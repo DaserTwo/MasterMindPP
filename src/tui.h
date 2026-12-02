@@ -2,6 +2,11 @@
 #define TUI_H
 #include <stdint.h>
 #include <stddef.h>
+typedef enum{
+	TUI_USER,
+	TUI_COMPUTER
+} tui_winner;
+
 /*
  * tui_welcome_rules
  * 
@@ -43,8 +48,14 @@ void tui_answer(uint8_t code[], uint8_t result[], size_t sz);
 /*
  * tui_finish
  *
- * DUMMY.
+ * Funkcja informuje uzytkownika o zakonczeniu gry, oraz wyświetla informacje kto wygrał.
+ * 
+ * Parameters:
+ * 
+ * winner - okresla zwyciezce:
+ *		TUI_USER - wygral uzytkownik		
+ *		TUI_COMPUTER - wygral komputer	
  */
-void tui_finish(void);
+void tui_finish(tui_winner winner);
 
 #endif //TUI_H
