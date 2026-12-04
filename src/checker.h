@@ -12,7 +12,7 @@
  * Parameters:
  *  - code - the generated code
  *  - user - the code given by user
- *  - res - the checker response
+ *  - res - the checker response (e_response)
  *  - sz - the code, user and res size
  *
  * Returns:

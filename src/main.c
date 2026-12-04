@@ -15,12 +15,12 @@ int main(void){
     do {
         tui_ask(user, 5);
         if(checker_check(code, user, result, 5)){
-            tui_finish(TUI_USER);
+            tui_finish(WINNER_USER);
             return 0;
         }
         tui_answer(code, result, 5);
     } while(limit--);
 
-    tui_finish(TUI_COMPUTER);
+    tui_finish(WINNER_COMPUTER);
 	return 0;
 }
