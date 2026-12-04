@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "tui.h"
+#include "gen.h"
 #include "checker.h"
 
 int main(void){
