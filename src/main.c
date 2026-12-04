@@ -2,17 +2,26 @@
 
 #include "tui.h"
 #include "gen.h"
+#include "checker.h"
 
 int main(void){
+    uint8_t code[5] = {1, 2, 3, 4, 5};
+    uint8_t user[5];
+    uint8_t result[5];
 
-	uint8_t size = 10;
-    	uint8_t tab[10] = {0};
-	
-	gen_rand(tab, size);
+    tui_welcome_rules(5);
 
-	for(int i = 0; i < size; i++){
-		printf("%u  ", tab[i]);
-	}
+    int limit = 10;
+    
+    do {
+        tui_ask(user, 5);
+        if(checker_check(code, user, result, 5)){
+            tui_finish(WINNER_USER);
+            return 0;
+        }
+        tui_answer(code, result, 5);
+    } while(limit--);
 
+    tui_finish(WINNER_COMPUTER);
 	return 0;
 }
