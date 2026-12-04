@@ -3,8 +3,6 @@
 #include <stddef.h>
 #include "tui.h"
 
-
-
 void tui_welcome_rules(size_t sz){
 	printf("===================================================================\n");
 	printf("	      WITAMY W GRZE MASTERMIND!            \n");
