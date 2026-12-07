@@ -16,9 +16,19 @@
 #define DEFAULT_LENGTH 5
 #endif
 
+#ifndef DEFAULT_MAX
+#define DEFAULT_MAX 10
+#endif
+
+#ifndef DEFAULT_CLEAN
+#define DEFAULT_CLEAN false
+#endif
+
 int main(int argc, const char** argv){
     cli_config cfg = {0};
     cfg.length = DEFAULT_LENGTH;
+    cfg.max = DEFAULT_MAX;
+    cfg.clean = DEFAULT_CLEAN;
     {
         int err = cli_parse(&cfg, argc, argv);
         if(err != 0){
@@ -28,6 +38,8 @@ int main(int argc, const char** argv){
 
     DBG("Program: %s\n", cfg.program);
     DBG("Length: %lu\n", cfg.length);
+    DBG("Max: %lu\n", cfg.max);
+    DBG("Clean: %s\n", cfg.clean ? "true" : "false");
 
     uint8_t* data = malloc(3*cfg.length);
     if(!data){
@@ -41,16 +53,23 @@ int main(int argc, const char** argv){
 
     gen_rand(code, cfg.length);
 
+    if(cfg.clean)
+        printf("\x1b[2J\x1b[H");
+
     for(size_t i = 0; i < cfg.length; i++){
         DBG("Code[%lu]: %u\n", i, code[i]);
     }
 
     tui_welcome_rules(cfg.length);
 
-    int limit = 10;
+    size_t limit = cfg.max;
     
     do {
         tui_ask(user, cfg.length);
+
+        if(cfg.clean)
+            printf("\x1b[2J\x1b[H");
+
         if(checker_check(code, user, result, cfg.length)){
             tui_finish(WINNER_USER);
             return 0;
