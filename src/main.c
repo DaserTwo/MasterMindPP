@@ -60,7 +60,7 @@ int main(int argc, const char** argv){
             DBG("Result[%lu]: %u\n", i, result[i]);
         }
 
-        tui_answer(code, result, cfg.length);
+        tui_answer(user, result, cfg.length);
     } while(limit--);
 
     tui_finish(WINNER_COMPUTER);
