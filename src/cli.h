@@ -9,6 +9,7 @@
 typedef struct cli_config {
     const char* program;
     size_t length;
+    size_t max;
     bool clean;
 } cli_config;
 
