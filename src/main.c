@@ -1,38 +1,70 @@
 #include <stdio.h>
+#include <stdlib.h>
 
+#include "cli.h"
 #include "tui.h"
 #include "gen.h"
 #include "checker.h"
 
-#ifndef NODEBUG
+#ifdef DEBUG
 #define DBG(...) fprintf(stderr, __VA_ARGS__)
 #else
 #define DBG(...)
 #endif
 
-int main(void){
-    uint8_t code[5];
-    uint8_t user[5];
-    uint8_t result[5];
+#ifndef DEFAULT_LENGTH
+#define DEFAULT_LENGTH 5
+#endif
 
-    gen_rand(code, 5);
+int main(int argc, const char** argv){
+    cli_config cfg = {0};
+    cfg.length = DEFAULT_LENGTH;
+    {
+        int err = cli_parse(&cfg, argc, argv);
+        if(err != 0){
+            return err;
+        }
+    }
 
-    DBG("Code: %u %u %u %u %u\n", code[0], code[1], code[2], code[3], code[4]);
+    DBG("Program: %s\n", cfg.program);
+    DBG("Length: %lu\n", cfg.length);
 
-    tui_welcome_rules(5);
+    uint8_t* data = malloc(3*cfg.length);
+    if(!data){
+        fprintf(stderr, "Buy more RAM, bro. Memory is cheap!\n");
+        abort();
+    }
+
+    uint8_t* code = &data[0];
+    uint8_t* user = &data[cfg.length];
+    uint8_t* result = &data[2*cfg.length];
+
+    gen_rand(code, cfg.length);
+
+    for(size_t i = 0; i < cfg.length; i++){
+        DBG("Code[%lu]: %u\n", i, code[i]);
+    }
+
+    tui_welcome_rules(cfg.length);
 
     int limit = 10;
     
     do {
-        tui_ask(user, 5);
-        if(checker_check(code, user, result, 5)){
+        tui_ask(user, cfg.length);
+        if(checker_check(code, user, result, cfg.length)){
             tui_finish(WINNER_USER);
             return 0;
         }
-        DBG("Result: %u %u %u %u %u\n", result[0], result[1], result[2], result[3], result[4]);
-        tui_answer(code, result, 5);
+        
+        for(size_t i = 0; i < cfg.length; i++){
+            DBG("Result[%lu]: %u\n", i, result[i]);
+        }
+
+        tui_answer(code, result, cfg.length);
     } while(limit--);
 
     tui_finish(WINNER_COMPUTER);
+
+    free(data);
 	return 0;
 }

@@ -1,0 +1,53 @@
+#include "cli.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
+
+#ifdef DEBUG
+#define DBG(...) fprintf(stderr, __VA_ARGS__)
+#else
+#define DBG(...)
+#endif
+
+enum {
+    OPT_ERROR = 0,
+    OPT_LENGTH,
+};
+
+int cli_parse(cli_config* cfg, int argc, const char** argv){
+    assert(cfg && argv);
+
+    cfg->program = CLI_SHIFT(argc, argv);
+
+    const char* arg = NULL;
+    while((arg = CLI_SHIFT(argc, argv))){
+        int opt = 0;
+        if(arg[0] == '-') arg++;
+        switch(arg[0]){
+            case 'l': opt = OPT_LENGTH; break;
+            default:
+                fprintf(stderr, "Nieznany arugumant: -%c\n", arg[0]);
+                return -1;
+        }
+        arg++;
+        if(arg[0] == '=') arg++;
+
+        switch(opt){
+            case OPT_LENGTH:
+            {
+                cfg->length = atoll(arg);
+
+                if(cfg->length < 3){
+                    fprintf(stderr, "Length cannot be lower than 3.\n");
+                    return -1;
+                }
+            } break;
+            default:
+                fprintf(stderr, "UNREACHABLE!\n");
+                abort();
+        }
+    }
+
+    return 0;
+}
