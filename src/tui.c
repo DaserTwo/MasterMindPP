@@ -3,8 +3,6 @@
 #include <stddef.h>
 #include "tui.h"
 
-
-
 void tui_welcome_rules(size_t sz){
 	printf("===================================================================\n");
 	printf("	      WITAMY W GRZE MASTERMIND!            \n");
@@ -17,6 +15,7 @@ void tui_welcome_rules(size_t sz){
 	printf("4. Za każdym razem gdy sprawdzasz czy zgadłeś,otrzymujesz wskazówki\n");	
 	printf("===================================================================\n");
 }
+
 void tui_ask(uint8_t code[], size_t sz) {
     size_t i = 0;
     int ch;
@@ -40,6 +39,7 @@ void tui_ask(uint8_t code[], size_t sz) {
         i++;
     }
 }
+
 void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
 	printf("===================================================================\n");
 	printf("			WYNIK PRÓBY			           \n");
@@ -49,13 +49,11 @@ void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
 		
 		printf("Cyfra %u: ",(unsigned)code[i]);
 		
-		if(result[i] == 0){
+		if(result[i] == RESULT_APSENT){
 			printf("Cyfry nie ma w kodzie\n");
-		}
-		else if(result[i] == 1){
+		} else if(result[i] == RESULT_BAD_PLACE){
 			printf("Cyfra znajduje się w kodzie , ale nie w tej pozycji\n");
-		}
-		else if(result[i] == 2){
+		} else if(result[i] == RESULT_OK){
 			printf("Trafiłeś! Cyfra znajduję się na tej pozycji\n");
 		}
 		
@@ -63,15 +61,15 @@ void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
 	printf("===================================================================\n");
 
 }
-void tui_finish(tui_winner winner){
+
+void tui_finish(e_winner winner){
 	printf("===================================================================\n");
 	printf("			KONIEC GRY				   \n");
 	printf("===================================================================\n");
 	
-	if(winner == TUI_USER){
+	if(winner == WINNER_USER){
 		printf("GRATULACJE!! Wygrałeś :)\n");
-	}
-	else if(winner == TUI_COMPUTER){
+	} else if(winner == WINNER_COMPUTER){
 		printf("Niestety! Komputer wygrał :(\n");	
 	}
 	printf("===================================================================\n");

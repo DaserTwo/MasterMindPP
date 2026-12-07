@@ -1,11 +1,10 @@
 #ifndef TUI_H
 #define TUI_H
+
 #include <stdint.h>
 #include <stddef.h>
-typedef enum{
-	TUI_USER,
-	TUI_COMPUTER
-} tui_winner;
+
+#include "enums.h"
 
 /*
  * tui_welcome_rules
@@ -38,9 +37,9 @@ void tui_ask(uint8_t code[], size_t sz);
  * 
  * code - tablica zawiera cyfry wpisane przez gracza
  * result - tablica okreslająca status poprawnosci dla kazdej cyfry:
- *		0 - cyfry nie wystepuje w kodzie
- *		1 - cyfra wystepuje w kodzie ale nie na podanej pozycji
- *		2 - cyfra znajduje się na dobrej pozycji
+ *		RESULT_APSENT - cyfry nie wystepuje w kodzie
+ *		RESULT_BAD_PLACE - cyfra wystepuje w kodzie ale nie na podanej pozycji
+ *		RESULT_OK - cyfra znajduje się na dobrej pozycji
  * sz - liczba elementów
  */
 void tui_answer(uint8_t code[], uint8_t result[], size_t sz);
@@ -53,9 +52,9 @@ void tui_answer(uint8_t code[], uint8_t result[], size_t sz);
  * Parameters:
  * 
  * winner - okresla zwyciezce:
- *		TUI_USER - wygral uzytkownik		
- *		TUI_COMPUTER - wygral komputer	
+ *		WINNER_USER - wygral uzytkownik		
+ *		WINNER_COMPUTER - wygral komputer	
  */
-void tui_finish(tui_winner winner);
+void tui_finish(e_winner winner);
 
 #endif //TUI_H
