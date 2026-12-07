@@ -13,6 +13,7 @@
 enum {
     OPT_ERROR = 0,
     OPT_LENGTH,
+    OPT_CLEAN,
 };
 
 int cli_parse(cli_config* cfg, int argc, const char** argv){
@@ -26,6 +27,7 @@ int cli_parse(cli_config* cfg, int argc, const char** argv){
         if(arg[0] == '-') arg++;
         switch(arg[0]){
             case 'l': opt = OPT_LENGTH; break;
+            case 'c': opt = OPT_CLEAN; break;
             default:
                 fprintf(stderr, "Nieznany arugumant: -%c\n", arg[0]);
                 return -1;
@@ -41,6 +43,14 @@ int cli_parse(cli_config* cfg, int argc, const char** argv){
                 if(cfg->length < 3){
                     fprintf(stderr, "Length cannot be lower than 3.\n");
                     return -1;
+                }
+            } break;
+            case OPT_CLEAN:
+            {
+                if(arg[-1] == '='){
+                    cfg->clean = atoi(arg);
+                } else {
+                    cfg->clean = !cfg->clean;
                 }
             } break;
             default:
