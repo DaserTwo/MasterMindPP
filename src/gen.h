@@ -19,7 +19,7 @@ void gen_rand(uint8_t tab[], size_t size, uint32_t* state);
 
 /*
  * gen_seed
- *  Domyslny generator ziarna dla funkcji gen_rand.
+ *  Domyslny generator ziarna
  * 
  * Parameters:
  *   -
@@ -28,5 +28,17 @@ void gen_rand(uint8_t tab[], size_t size, uint32_t* state);
  *
  */
 uint8_t gen_seed(void);
+
+/*
+ *  alg_1
+ *  algorytm losujacy
+ *
+ *  Parameters:
+ *    - wskaznik do wartosci ziarna
+ *  Returns: 
+ *    - wygenerowana liczba losowa
+ */
+uint8_t alg_1(uint32_t* seed);
+
 
 #endif //GEN_H
