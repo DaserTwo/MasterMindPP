@@ -12,4 +12,9 @@ typedef enum {
     RESULT_APSENT
 } e_result;
 
+typedef enum {
+    GENERATOR_XORSHIFT,
+    GENERATOR_WICHMANN_HILL,
+} e_generator;
+
 #endif //ENUMS_H

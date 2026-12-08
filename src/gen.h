@@ -4,21 +4,23 @@
 #include <stdint.h>
 #include <stddef.h>
 
+#include "enums.h"
+
+typedef uint8_t(*gen_generator_t)(uint32_t* seed);
+
 /*
  * gen_rand
  *  Wypełnia tablicę liczbami losowymi z przedziału od 0 do 9.
  * 
  * Parameters:
  *   - tab - tablica wyjściowa
- *   - alg - rodzaj algotytmuliczacego
- *   1-xorshif
- *   2-Wichmann Hill
+ *   - alg - rodzaj generatora
  *   - size - rozmiar tablicy
  *   - state - ziarno generatora
  * Returns:
  *   -
  */
-void gen_rand(uint8_t tab[], uint8_t alg, size_t size, uint32_t* state);
+void gen_rand(uint8_t tab[], e_generator alg, size_t size, uint32_t* state);
 
 /*
  * gen_seed
@@ -52,6 +54,6 @@ uint8_t gen_xorshift(uint32_t* seed);
  *  Returns: 
  *    - wygenerowana liczba losowa
  */
-uint8_t gen_wichman_hill(uint32_t* seed);
+uint8_t gen_wichmann_hill(uint32_t* seed);
 
 #endif //GEN_H

@@ -1,7 +1,8 @@
 #include "gen.h"
 
-#include <stdlib.h>
 #include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 uint32_t gen_seed(void){
 	uint32_t seed;
@@ -36,23 +37,22 @@ uint8_t gen_wichmann_hill(uint32_t* seed){
 }
 
 
-void gen_rand(uint8_t tab[], uint8_t alg, size_t size, uint32_t* state){
-	switch (alg){
-
-	case 1:
-	for(size_t i = 0; i < size; i++){
-		tab[i] = gen_xorshift(state);
+void gen_rand(uint8_t tab[], e_generator alg, size_t size, uint32_t* state){
+    gen_generator_t gen;
+	switch(alg) {
+	    case GENERATOR_XORSHIFT:
+            gen = gen_xorshift;
+            break;
+	    case GENERATOR_WICHMANN_HILL:
+            gen = gen_wichmann_hill;
+            break;
+	    default:
+            fprintf(stderr, "Reached unreachable: %s:%d\n", __FILE__, __LINE__);
+            abort();
 	}
-        break;
 
-	case 2:
 	for(size_t i = 0; i < size; i++){
-		tab[i] = gen_wichmann_hill(state);
-	}
-	break;
-
-	default:
-	return;
+		tab[i] = gen(state);
 	}
 }
 

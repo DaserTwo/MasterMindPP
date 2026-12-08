@@ -24,6 +24,10 @@
 #define DEFAULT_CLEAN false
 #endif
 
+#ifndef DEFAULT_GENERATOR
+#define DEFAULT_GENERATOR GENERATOR_XORSHIFT
+#endif
+
 int main(int argc, const char** argv){
     cli_config cfg = {0};
     cfg.length = DEFAULT_LENGTH;
@@ -52,7 +56,7 @@ int main(int argc, const char** argv){
     uint8_t* result = &data[2*cfg.length];
 
     uint32_t seed = gen_seed();
-    gen_rand(code, 1, cfg.length, &seed);
+    gen_rand(code, DEFAULT_GENERATOR, cfg.length, &seed);
 
     if(cfg.clean)
         printf("\x1b[2J\x1b[H");
