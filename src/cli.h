@@ -4,12 +4,15 @@
 #include <stddef.h>
 #include <stdbool.h>
 
+#include "enums.h"
+
 #define CLI_SHIFT(argc, argv) ( argc == 0 ? NULL : ( argc--, argv++, argv[-1] ) )
 
 typedef struct cli_config {
     const char* program;
     size_t length;
     size_t max;
+    e_generator generator;
     bool clean;
 } cli_config;
 

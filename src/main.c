@@ -32,6 +32,7 @@ int main(int argc, const char** argv){
     cli_config cfg = {0};
     cfg.length = DEFAULT_LENGTH;
     cfg.max = DEFAULT_MAX;
+    cfg.generator = DEFAULT_GENERATOR;
     cfg.clean = DEFAULT_CLEAN;
     {
         int err = cli_parse(&cfg, argc, argv);
@@ -56,7 +57,7 @@ int main(int argc, const char** argv){
     uint8_t* result = &data[2*cfg.length];
 
     uint32_t seed = gen_seed();
-    gen_rand(code, DEFAULT_GENERATOR, cfg.length, &seed);
+    gen_rand(code, cfg.generator, cfg.length, &seed);
 
     if(cfg.clean)
         printf("\x1b[2J\x1b[H");

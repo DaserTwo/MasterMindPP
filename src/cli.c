@@ -14,8 +14,11 @@ enum {
     OPT_ERROR = 0,
     OPT_LENGTH,
     OPT_MAX,
+    OPT_GENERATOR,
     OPT_CLEAN,
 };
+
+static inline int si_strcmpci(const char* a, const char* b);
 
 int cli_parse(cli_config* cfg, int argc, const char** argv){
     assert(cfg && argv);
@@ -29,6 +32,7 @@ int cli_parse(cli_config* cfg, int argc, const char** argv){
         switch(arg[0]){
             case 'l': opt = OPT_LENGTH; break;
             case 'm': opt = OPT_MAX; break;
+            case 'g': opt = OPT_GENERATOR; break;
             case 'c': opt = OPT_CLEAN; break;
             default:
                 fprintf(stderr, "Nieznany arugumant: -%c\n", arg[0]);
@@ -56,6 +60,18 @@ int cli_parse(cli_config* cfg, int argc, const char** argv){
                     return -1;
                 }
             } break;
+            case OPT_GENERATOR:
+            {
+                if(si_strcmpci(arg, "XORSHIFT") == 0){
+                    cfg->generator = GENERATOR_XORSHIFT;
+                } else if(si_strcmpci(arg, "WICHMANN-HILL") == 0){
+                    cfg->generator = GENERATOR_WICHMANN_HILL;
+                } else {
+                    fprintf(stderr, "Unknown generator: %s\n", arg);
+                    fprintf(stderr, "Avaliable ones: xorshift, Wichmann-Hill\n");
+                    return -1;
+                }
+            } break;
             case OPT_CLEAN:
             {
                 if(arg[-1] == '='){
@@ -71,4 +87,19 @@ int cli_parse(cli_config* cfg, int argc, const char** argv){
     }
 
     return 0;
+}
+
+static inline int si_strcmpci(const char* a, const char* b){
+    while(*a){
+        char cha = (*a >= 'a' && *a <= 'z') ? (*a - 'a' + 'A') : *a;
+        char chb = (*b >= 'a' && *b <= 'z') ? (*b - 'a' + 'A') : *b;
+        
+        if(cha != chb)
+            return cha - chb;
+
+        a++;
+        b++;
+    }
+
+    return *a - *b;
 }

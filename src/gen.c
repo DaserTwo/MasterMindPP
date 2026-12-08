@@ -6,10 +6,7 @@
 
 uint32_t gen_seed(void){
 	uint32_t seed;
-	do {
-		seed = time(NULL);
-	} while(seed == 0);
-
+	seed = time(NULL);
 	return seed;
 }
 
@@ -19,7 +16,7 @@ uint8_t gen_xorshift(uint32_t* seed){
 	temp ^= (uint8_t)(temp >> 5);
 	temp ^= (uint8_t)(temp << 1);
 	*seed = temp;
-	return (uint8_t)(temp % 10);	
+	return (uint8_t)temp;	
 }
 
 uint8_t gen_wichmann_hill(uint32_t* seed){
@@ -36,7 +33,6 @@ uint8_t gen_wichmann_hill(uint32_t* seed){
 	return ret;
 }
 
-
 void gen_rand(uint8_t tab[], e_generator alg, size_t size, uint32_t* state){
     gen_generator_t gen;
 	switch(alg) {
@@ -52,10 +48,6 @@ void gen_rand(uint8_t tab[], e_generator alg, size_t size, uint32_t* state){
 	}
 
 	for(size_t i = 0; i < size; i++){
-		tab[i] = gen(state);
+		tab[i] = gen(state) % 10;
 	}
 }
-
-
-
-
