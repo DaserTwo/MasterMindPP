@@ -14,8 +14,9 @@ int main(void){
     uint8_t code[5];
     uint8_t user[5];
     uint8_t result[5];
-
-    gen_rand(code, 5);
+    uint32_t seed = gen_seed();
+    uint32_t* seed_p = &seed;
+    gen_rand(code, 5, seed_p);
 
     DBG("Code: %u %u %u %u %u\n", code[0], code[1], code[2], code[3], code[4]);
 
