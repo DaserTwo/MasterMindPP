@@ -30,7 +30,7 @@ void gen_rand(uint8_t tab[], uint8_t alg, size_t size, uint32_t* state);
  *   - seed - wartosc wygenerowanego ziarna
  *
  */
-uint8_t gen_seed(void);
+uint32_t gen_seed(void);
 
 /*
  *  gen_xorshift

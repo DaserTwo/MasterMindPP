@@ -3,24 +3,22 @@
 #include <stdlib.h>
 #include <time.h>
 
-
-uint8_t gen_seed(void){
-	
-	uint8_t seed;
-	while(seed == 0){
-		seed = (uint8_t)(time(NULL) & 0xFFu);
-	}
+uint32_t gen_seed(void){
+	uint32_t seed;
+	do {
+		seed = time(NULL);
+	} while(seed == 0);
 
 	return seed;
 }
 
 uint8_t gen_xorshift(uint32_t* seed){	
-		uint8_t temp = *seed;
-		temp ^= (uint8_t)(temp << 3);
-		temp ^= (uint8_t)(temp >> 5);
-		temp ^= (uint8_t)(temp << 1);
-		*seed = temp;
-		return (uint8_t)(temp % 10);	
+	uint8_t temp = *seed;
+	temp ^= (uint8_t)(temp << 3);
+	temp ^= (uint8_t)(temp >> 5);
+	temp ^= (uint8_t)(temp << 1);
+	*seed = temp;
+	return (uint8_t)(temp % 10);	
 }
 
 uint8_t gen_wichmann_hill(uint32_t* seed){
@@ -39,7 +37,6 @@ uint8_t gen_wichmann_hill(uint32_t* seed){
 
 
 void gen_rand(uint8_t tab[], uint8_t alg, size_t size, uint32_t* state){
-	
 	switch (alg){
 
 	case 1:
@@ -57,7 +54,6 @@ void gen_rand(uint8_t tab[], uint8_t alg, size_t size, uint32_t* state){
 	default:
 	return;
 	}
-	
 }
 
 
