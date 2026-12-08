@@ -51,7 +51,8 @@ int main(int argc, const char** argv){
     uint8_t* user = &data[cfg.length];
     uint8_t* result = &data[2*cfg.length];
 
-    gen_rand(code, cfg.length);
+    uint32_t seed = gen_seed();
+    gen_rand(code, 1, cfg.length, &seed);
 
     if(cfg.clean)
         printf("\x1b[2J\x1b[H");
