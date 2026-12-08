@@ -1,40 +1,90 @@
 #include <stdio.h>
+#include <stdlib.h>
 
+#include "cli.h"
 #include "tui.h"
 #include "gen.h"
 #include "checker.h"
 
-#ifndef NODEBUG
+#ifdef DEBUG
 #define DBG(...) fprintf(stderr, __VA_ARGS__)
 #else
 #define DBG(...)
 #endif
 
-int main(void){
-    uint8_t code[5];
-    uint8_t user[5];
-    uint8_t result[5];
+#ifndef DEFAULT_LENGTH
+#define DEFAULT_LENGTH 5
+#endif
+
+#ifndef DEFAULT_MAX
+#define DEFAULT_MAX 10
+#endif
+
+#ifndef DEFAULT_CLEAN
+#define DEFAULT_CLEAN false
+#endif
+
+int main(int argc, const char** argv){
+    cli_config cfg = {0};
+    cfg.length = DEFAULT_LENGTH;
+    cfg.max = DEFAULT_MAX;
+    cfg.clean = DEFAULT_CLEAN;
+    {
+        int err = cli_parse(&cfg, argc, argv);
+        if(err != 0){
+            return err;
+        }
+    }
+
+    DBG("Program: %s\n", cfg.program);
+    DBG("Length: %lu\n", cfg.length);
+    DBG("Max: %lu\n", cfg.max);
+    DBG("Clean: %s\n", cfg.clean ? "true" : "false");
+
+    uint8_t* data = malloc(3*cfg.length);
+    if(!data){
+        fprintf(stderr, "Buy more RAM, bro. Memory is cheap!\n");
+        abort();
+    }
+
+    uint8_t* code = &data[0];
+    uint8_t* user = &data[cfg.length];
+    uint8_t* result = &data[2*cfg.length];
+
     uint32_t seed = gen_seed();
-    uint32_t* seed_p = &seed;
+    gen_rand(code, 1, cfg.length, &seed);
 
-    gen_rand(code, 1, 5, seed_p);
+    if(cfg.clean)
+        printf("\x1b[2J\x1b[H");
 
-    DBG("Code: %u %u %u %u %u\n", code[0], code[1], code[2], code[3], code[4]);
+    for(size_t i = 0; i < cfg.length; i++){
+        DBG("Code[%lu]: %u\n", i, code[i]);
+    }
 
-    tui_welcome_rules(5);
+    tui_welcome_rules(cfg.length);
 
-    int limit = 10;
+    size_t limit = cfg.max;
     
     do {
-        tui_ask(user, 5);
-        if(checker_check(code, user, result, 5)){
+        tui_ask(user, cfg.length);
+
+        if(cfg.clean)
+            printf("\x1b[2J\x1b[H");
+
+        if(checker_check(code, user, result, cfg.length)){
             tui_finish(WINNER_USER);
             return 0;
         }
-        DBG("Result: %u %u %u %u %u\n", result[0], result[1], result[2], result[3], result[4]);
-        tui_answer(code, result, 5);
+        
+        for(size_t i = 0; i < cfg.length; i++){
+            DBG("Result[%lu]: %u\n", i, result[i]);
+        }
+
+        tui_answer(user, result, cfg.length);
     } while(limit--);
 
     tui_finish(WINNER_COMPUTER);
+
+    free(data);
 	return 0;
 }

@@ -16,27 +16,28 @@ void tui_welcome_rules(size_t sz){
 	printf("===================================================================\n");
 }
 
-void tui_ask(uint8_t code[], size_t sz){
-	int correct;
+void tui_ask(uint8_t code[], size_t sz) {
+    size_t i = 0;
+    int ch;
 
-	do {
-		correct = 1;
-		printf("Podaj cyfry: ");
-		for(size_t i=0;i<sz;i++){
-			unsigned int tmp;
-			if(scanf("%u", &tmp) != 1){
-				correct = 0;
-				break;
-			}
-			code[i] = tmp;
-		}
-		if(!correct){
-			printf("Błąd! Musisz wpisać cztery cyfry.\n");
+    printf("Podaj cyfry: ");
 
-			int ch;
-			while((ch = getchar()) != '\n' && ch!=EOF);
-	  	}
-	} while(!correct);
+    while (i < sz) {
+        ch = getchar();
+
+        if (ch == ' ' || ch == '\t' || ch == '\n') {
+            continue;
+        }
+
+        if (ch < '0' || ch > '9') {
+            printf("Błąd! Wpisz tylko cyfry.\n");
+            i = 0;
+            continue;
+        }
+
+        code[i] = ch - '0';
+        i++;
+    }
 }
 
 void tui_answer(uint8_t code[], uint8_t result[], size_t sz){
